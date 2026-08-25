@@ -1,26 +1,259 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ── Light & Colorful Palette ── */
+  --bg: #faf7f5;
+  --bg-elevated: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.75);
+  --fg: #1a1410;
+  --fg-secondary: #44403c;
+  --muted: #78716c;
+  --border: rgba(0, 0, 0, 0.06);
+  --border-hover: rgba(0, 0, 0, 0.12);
+  --accent: #ff6b35;
+  --accent-hover: #e85a28;
+  --accent-soft: rgba(255, 107, 53, 0.1);
+  --accent-glow: rgba(255, 107, 53, 0.2);
+  --gold: #f59e0b;
+  --gold-soft: rgba(245, 158, 11, 0.12);
+  --silver: #64748b;
+  --silver-soft: rgba(100, 116, 139, 0.1);
+  --bronze: #d97706;
+  --bronze-soft: rgba(217, 119, 6, 0.1);
+  --success: #16a34a;
+  --danger: #ef4444;
+
+  /* Vibrant accent colors for variety */
+  --violet: #8b5cf6;
+  --violet-soft: rgba(139, 92, 246, 0.1);
+  --sky: #0ea5e9;
+  --sky-soft: rgba(14, 165, 233, 0.08);
+  --rose: #f43f5e;
+  --rose-soft: rgba(244, 63, 94, 0.08);
+  --emerald: #10b981;
+  --emerald-soft: rgba(16, 185, 129, 0.08);
+
+  /* Bento system */
+  --bento-radius: 20px;
+  --bento-radius-sm: 14px;
+  --bento-gap: 16px;
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --glass-bg-hover: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(0, 0, 0, 0.06);
+  --glass-border-hover: rgba(0, 0, 0, 0.1);
+  --glass-blur: 16px;
+  --shadow-bento: 0 4px 24px rgba(0, 0, 0, 0.04), 0 1px 4px rgba(0, 0, 0, 0.03);
+  --shadow-bento-hover: 0 12px 40px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-silver: var(--silver);
+  --color-silver-soft: var(--silver-soft);
+  --color-bronze: var(--bronze);
+  --color-bronze-soft: var(--bronze-soft);
+  --color-violet: var(--violet);
+  --color-violet-soft: var(--violet-soft);
+  --color-sky: var(--sky);
+  --color-sky-soft: var(--sky-soft);
+  --color-rose: var(--rose);
+  --color-rose-soft: var(--rose-soft);
+  --color-emerald: var(--emerald);
+  --color-emerald-soft: var(--emerald-soft);
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-display), system-ui, sans-serif;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Colorful mesh gradient background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 60% 50% at 10% 0%, rgba(255, 107, 53, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 90% 10%, rgba(139, 92, 246, 0.07) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(14, 165, 233, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 70% 60%, rgba(16, 185, 129, 0.04) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ── Bento tile base ── */
+.bento-tile {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--bento-radius);
+  box-shadow: var(--shadow-bento);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease;
+}
+
+.bento-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-bento-hover);
+  border-color: var(--glass-border-hover);
+}
+
+.bento-tile-static {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--bento-radius);
+  box-shadow: var(--shadow-bento);
+}
+
+/* Color accent glows — light-mode friendly */
+.bento-glow-gold {
+  border-color: rgba(245, 158, 11, 0.25);
+  box-shadow: var(--shadow-bento), 0 0 0 1px rgba(245, 158, 11, 0.08);
+}
+.bento-glow-gold:hover { border-color: rgba(245, 158, 11, 0.4); }
+
+.bento-glow-silver {
+  border-color: rgba(100, 116, 139, 0.2);
+  box-shadow: var(--shadow-bento), 0 0 0 1px rgba(100, 116, 139, 0.06);
+}
+.bento-glow-silver:hover { border-color: rgba(100, 116, 139, 0.35); }
+
+.bento-glow-bronze {
+  border-color: rgba(217, 119, 6, 0.2);
+  box-shadow: var(--shadow-bento), 0 0 0 1px rgba(217, 119, 6, 0.06);
+}
+.bento-glow-bronze:hover { border-color: rgba(217, 119, 6, 0.35); }
+
+.bento-glow-accent {
+  border-color: rgba(255, 107, 53, 0.15);
+  box-shadow: var(--shadow-bento), 0 0 0 1px rgba(255, 107, 53, 0.06);
+}
+.bento-glow-accent:hover { border-color: rgba(255, 107, 53, 0.3); }
+
+/* ── Keyframes ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.35); }
+  50% { box-shadow: 0 0 0 6px rgba(255, 107, 53, 0); }
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes count-up-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent 30%, rgba(0,0,0,0.02) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+}
+.animate-slide-up { animation: slide-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-pulse-glow { animation: pulse-glow 2.5s ease-out 1; }
+.animate-gradient { animation: gradient-shift 4s ease-in-out infinite; background-size: 200% 200%; }
+.animate-count-up { animation: count-up-fade 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Staggered tile entry */
+.bento-tile[data-delay="1"] { animation-delay: 0.05s; }
+.bento-tile[data-delay="2"] { animation-delay: 0.1s; }
+.bento-tile[data-delay="3"] { animation-delay: 0.15s; }
+.bento-tile[data-delay="4"] { animation-delay: 0.2s; }
+.bento-tile[data-delay="5"] { animation-delay: 0.25s; }
+.bento-tile[data-delay="6"] { animation-delay: 0.3s; }
+
+/* ── Glass input styles ── */
+.glass-input {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--bento-radius-sm);
+  color: var(--fg);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.glass-input::placeholder { color: var(--muted); }
+.glass-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  background: #fff;
+}
+
+/* ── Glass button ── */
+.btn-accent {
+  background: linear-gradient(135deg, var(--accent) 0%, #ff8556 100%);
+  color: white;
+  font-weight: 700;
+  border-radius: var(--bento-radius-sm);
+  transition: box-shadow 0.2s, transform 0.15s;
+  box-shadow: 0 4px 14px rgba(255, 107, 53, 0.25);
+}
+.btn-accent:hover {
+  box-shadow: 0 6px 20px rgba(255, 107, 53, 0.35);
+  transform: translateY(-1px);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.2); }
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .bento-tile:hover { transform: none; }
 }
