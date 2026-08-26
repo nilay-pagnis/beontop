@@ -75,6 +75,9 @@ export interface ActivityItem {
   rank: number;
   amountPaise: number;
   createdAt: string;
+  /** Title of the listing that was bumped from this rank (if any). */
+  outbidTitle?: string;
+  outbidSlug?: string;
 }
 
 export interface LeaderboardItem extends Listing {

@@ -62,11 +62,23 @@ export function ActivityFeed() {
                 item.id === newestId ? "animate-pulse-glow border-accent/30 bg-accent-soft" : ""
               }`}
             >
-              <Link href={`/product/${item.listingSlug}`} className="font-semibold text-foreground hover:text-accent transition-colors">
-                {item.listingTitle}
-              </Link>{" "}
               <span className="text-muted">
-                claimed #{item.rank} for {formatINRCompact(item.amountPaise)}
+                <Link href={`/product/${item.listingSlug}`} className="font-semibold text-foreground hover:text-accent transition-colors">
+                  {item.listingTitle}
+                </Link>{" "}
+                {item.outbidTitle ? (
+                  <>
+                    just took <span className="font-semibold text-foreground">#{item.rank}</span> from{" "}
+                    <Link href={`/product/${item.outbidSlug ?? ""}`} className="font-semibold text-foreground hover:text-accent transition-colors">
+                      {item.outbidTitle}
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    claimed <span className="font-semibold text-foreground">#{item.rank}</span>
+                  </>
+                )}{" "}
+                · <span className="font-medium text-accent">{formatINRCompact(item.amountPaise)}</span>
               </span>
               <p className="text-xs text-muted/70 mt-0.5">{timeAgo(item.createdAt)}</p>
             </li>

@@ -77,7 +77,7 @@ export async function POST(req: Request) {
 
   // If outbidding, ensure amount still beats live claim price (race guard)
   if (existing && existingRank) {
-    const liveMin = claimPricePaise(existing.currentBidPaise, existingRank);
+    const liveMin = claimPricePaise(existing.currentBidPaise);
     if (amountPaise < liveMin) {
       return NextResponse.json(
         { error: `Someone updated this rank. New minimum is ₹${Math.floor(liveMin / 100).toLocaleString("en-IN")}.` },

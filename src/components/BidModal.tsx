@@ -52,7 +52,7 @@ export function BidModal({ open, onClose, prefill, onSuccess }: BidModalProps) {
   const [ownerPhone, setOwnerPhone] = useState("");
   const [ownerEmail, setOwnerEmail] = useState("");
   const [gstin, setGstin] = useState("");
-  const [amountRupees, setAmountRupees] = useState(150);
+  const [amountRupees, setAmountRupees] = useState(30);
   const [error, setError] = useState<string | null>(null);
   const [projectedRank, setProjectedRank] = useState<number | null>(null);
   const [result, setResult] = useState<{ rank: number; slug: string; title: string } | null>(null);
@@ -71,13 +71,13 @@ export function BidModal({ open, onClose, prefill, onSuccess }: BidModalProps) {
     setCategoryId(prefill?.categoryId ?? CATEGORIES[0].id);
     setAmountRupees(
       prefill?.amountRupees ??
-        (prefill?.listing ? Math.ceil(prefill.listing.claimPricePaise / 100) : 150),
+        (prefill?.listing ? Math.ceil(prefill.listing.claimPricePaise / 100) : 30),
     );
   }, [open, prefill]);
 
   const shareText = useMemo(() => {
     if (!result) return "";
-    return `Just claimed #${result.rank} on BidRank India with ${result.title} 🔥\nhttps://bidrank.in/product/${result.slug}`;
+    return `Just claimed #${result.rank} on beonTop with ${result.title} 🔥\nhttps://beontop.in/product/${result.slug}`;
   }, [result]);
 
   if (!open) return null;
@@ -144,7 +144,7 @@ export function BidModal({ open, onClose, prefill, onSuccess }: BidModalProps) {
         key: data.keyId,
         amount: data.amountPaise,
         currency: "INR",
-        name: "BidRank India",
+        name: "beonTop",
         description: `Bid for ${title}`,
         order_id: data.orderId,
         prefill: { contact: ownerPhone, email: ownerEmail || undefined },
@@ -301,14 +301,14 @@ export function BidModal({ open, onClose, prefill, onSuccess }: BidModalProps) {
                   <span className="mb-1 block font-medium text-fg-secondary">Your bid (₹)</span>
                   <input
                     type="number"
-                    min={150}
+                    min={30}
                     value={amountRupees}
                     onChange={(e) => setAmountRupees(Number(e.target.value))}
                     className="glass-input w-full px-3 py-3 text-2xl font-black tabular-nums"
                   />
                 </label>
                 <p className="text-sm text-muted">
-                  Minimum fresh listing: ₹150. Outbids need the live claim price.
+                  Minimum fresh listing: ₹30. Outbids need the live claim price.
                 </p>
                 <div className="flex gap-2">
                   <button

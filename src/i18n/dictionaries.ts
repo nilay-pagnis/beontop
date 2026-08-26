@@ -35,7 +35,7 @@ export type Dictionary = {
 };
 
 export const en: Dictionary = {
-  brand: "BidRank India",
+  brand: "beonTop",
   tagline: "🇮🇳 Built for Indian builders",
   nav: {
     leaderboard: "Leaderboard",
@@ -71,7 +71,7 @@ export const en: Dictionary = {
 };
 
 export const hi: Dictionary = {
-  brand: "BidRank India",
+  brand: "beonTop",
   tagline: "🇮🇳 भारतीय बिल्डर्स के लिए",
   nav: {
     leaderboard: "लीडरबोर्ड",

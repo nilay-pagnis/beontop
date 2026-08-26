@@ -74,7 +74,7 @@ function toLeaderboardItem(listing: Listing, rank: number): LeaderboardItem {
     rank,
     categorySlug: cat?.slug ?? "other",
     categoryName: cat?.name ?? "Other",
-    claimPricePaise: claimPricePaise(listing.currentBidPaise, rank),
+    claimPricePaise: claimPricePaise(listing.currentBidPaise),
   };
 }
 
@@ -134,9 +134,27 @@ export const db = {
       .slice(0, limit);
 
     const ranked = withRanks(visibleListings("all"));
+
     return captured.map((b) => {
       const listing = store.listings.find((l) => l.id === b.listingId);
       const rank = ranked.find((l) => l.id === b.listingId)?.rank ?? 0;
+
+      // Find which listing held this rank just before this bid was placed
+      // by looking at the board state excluding the current listing's bid
+      let outbidTitle: string | undefined;
+      let outbidSlug: string | undefined;
+
+      if (rank > 0) {
+        // Among all other listings, find the one that would sit at `rank`
+        // if the current listing weren't bumping it
+        const others = ranked.filter((l) => l.id !== b.listingId);
+        const displaced = others[rank - 1]; // zero-indexed
+        if (displaced && displaced.title !== listing?.title) {
+          outbidTitle = displaced.title;
+          outbidSlug = displaced.slug;
+        }
+      }
+
       return {
         id: b.id,
         listingTitle: listing?.title ?? "Unknown",
@@ -144,6 +162,8 @@ export const db = {
         rank,
         amountPaise: b.amountPaise,
         createdAt: b.createdAt,
+        outbidTitle,
+        outbidSlug,
       };
     });
   },

@@ -60,7 +60,7 @@ export function StatsBar() {
               <span className="mx-2 opacity-40">·</span>
               {stats.totalVisitors.toLocaleString("en-IN")} {t.stats.visitors}
               <span className="mx-2 opacity-40">·</span>
-              {formatINRCompact(stats.totalRaisedPaise)} {t.stats.raised}
+              <span className="text-sm font-bold text-accent">{formatINRCompact(stats.totalRaisedPaise)}</span>
             </>
           ) : (
             <span className="opacity-60">Loading live stats…</span>

@@ -101,7 +101,7 @@ export function BentoHero({
                 {stats.totalVisitors.toLocaleString("en-IN")} {t.stats.visitors}
               </span>
               <span className="rounded-full bg-accent-soft px-3 py-1.5 text-xs font-medium text-accent">
-                {formatINRCompact(stats.totalRaisedPaise)} {t.stats.raised}
+                {formatINRCompact(stats.totalRaisedPaise)}
               </span>
             </div>
           )}

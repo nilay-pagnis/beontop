@@ -31,7 +31,7 @@ export function ProductView({
               className="h-16 w-16 rounded-xl bg-white shadow-sm object-contain"
             />
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-bold text-accent">#{listing.rank} on BidRank</p>
+              <p className="text-sm font-bold text-accent">#{listing.rank} on beonTop</p>
               <h1 className="text-3xl font-black tracking-tight text-foreground">{listing.title}</h1>
               <p className="mt-2 text-muted">{listing.description}</p>
               <div className="mt-3 flex flex-wrap gap-2 text-xs text-muted">
@@ -69,8 +69,8 @@ export function ProductView({
             </a>
             <a
               href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(
-                `Check out #${listing.rank} on BidRank India: ${listing.title}`,
-              )}&url=${encodeURIComponent(shareUrl || `https://bidrank.in/product/${listing.slug}`)}`}
+                `Check out #${listing.rank} on beonTop: ${listing.title}`,
+              )}&url=${encodeURIComponent(shareUrl || `https://beontop.in/product/${listing.slug}`)}`}
               target="_blank"
               rel="noreferrer"
               className="rounded-xl border border-black/[0.06] bg-white px-4 py-3 text-center font-semibold text-foreground shadow-sm hover:border-accent/30 transition"

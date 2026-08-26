@@ -5,7 +5,7 @@ export const createOrderSchema = z.object({
   title: z.string().min(2).max(80),
   description: z.string().min(4).max(160),
   categoryId: z.string().min(1),
-  amountRupees: z.number().int().min(150).max(10_000_000),
+  amountRupees: z.number().int().min(30).max(10_000_000),
   ownerPhone: z
     .string()
     .regex(/^\+?[0-9]{10,15}$/, "Enter a valid Indian phone number"),

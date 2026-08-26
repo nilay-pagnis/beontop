@@ -16,14 +16,14 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "BidRank India — Pay to rank. Outbid to win.",
-    template: "%s · BidRank India",
+    default: "beonTop — Pay to rank. Outbid to win.",
+    template: "%s · beonTop",
   },
   description:
     "India's pay-to-rank leaderboard. List your product, pay in ₹ via UPI, and climb the ranks. No ads. No algorithm.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   openGraph: {
-    title: "BidRank India",
+    title: "beonTop",
     description: "Pay more. Rank higher. Built for Indian builders.",
     type: "website",
   },

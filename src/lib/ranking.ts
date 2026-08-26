@@ -1,19 +1,32 @@
 import type { Listing } from "./types";
 
-/** Minimum bid to create a brand-new listing (₹150). */
-export const MIN_FRESH_BID_PAISE = 15_000;
+/** Minimum bid to create a brand-new listing (₹30). */
+export const MIN_FRESH_BID_PAISE = 3_000; // ₹30 in paise
 
-/** Minimum increment (paise) to outbid, by current rank tier. */
-export function getMinIncrementPaise(rank: number): number {
-  if (rank <= 3) return 5_000; // ₹50
-  if (rank <= 10) return 2_500; // ₹25
-  if (rank <= 50) return 1_000; // ₹10
-  return 500; // ₹5
+/**
+ * Minimum increment (paise) to outbid, based on the *current bid amount*
+ * at the listing being outbid — not the rank.
+ *
+ * | Current bid     | Min increment |
+ * |-----------------|---------------|
+ * | ₹30 – ₹99       | +₹5           |
+ * | ₹100 – ₹499     | +₹10          |
+ * | ₹500 – ₹1,999   | +₹25          |
+ * | ₹2,000 – ₹9,999 | +₹100         |
+ * | ₹10,000+        | +₹500         |
+ */
+export function getMinIncrementPaise(currentBidPaise: number): number {
+  const rupees = Math.floor(currentBidPaise / 100);
+  if (rupees < 100) return 500;      // +₹5
+  if (rupees < 500) return 1_000;    // +₹10
+  if (rupees < 2_000) return 2_500;  // +₹25
+  if (rupees < 10_000) return 10_000; // +₹100
+  return 50_000;                     // +₹500
 }
 
-/** Price required to claim a given listing's current rank. */
-export function claimPricePaise(currentBidPaise: number, rank: number): number {
-  return currentBidPaise + getMinIncrementPaise(rank);
+/** Price required to claim a given listing's current bid. */
+export function claimPricePaise(currentBidPaise: number): number {
+  return currentBidPaise + getMinIncrementPaise(currentBidPaise);
 }
 
 /**
@@ -63,9 +76,9 @@ export function thresholds(
   const ranked = withRanks(listings);
   const bidAt = (n: number) => ranked[n - 1]?.currentBidPaise ?? 0;
   return {
-    top1: claimPricePaise(bidAt(1), 1),
-    top10: claimPricePaise(bidAt(10) || bidAt(ranked.length) || 0, Math.min(10, ranked.length || 1)),
-    top50: claimPricePaise(bidAt(50) || bidAt(ranked.length) || 0, Math.min(50, ranked.length || 1)),
+    top1: claimPricePaise(bidAt(1)),
+    top10: claimPricePaise(bidAt(10) || bidAt(ranked.length) || 0),
+    top50: claimPricePaise(bidAt(50) || bidAt(ranked.length) || 0),
   };
 }
 
@@ -76,14 +89,14 @@ export function validateBidAmount(params: {
   boardSize: number;
   fiftiethBidPaise?: number;
 }): { ok: true } | { ok: false; error: string } {
-  const { amountPaise, existing, existingRank, boardSize, fiftiethBidPaise = 0 } = params;
+  const { amountPaise, existing, fiftiethBidPaise = 0 } = params;
 
   if (!Number.isInteger(amountPaise) || amountPaise <= 0) {
     return { ok: false, error: "Bid must be a whole-rupee amount." };
   }
 
   if (existing) {
-    const min = claimPricePaise(existing.currentBidPaise, existingRank ?? 999);
+    const min = claimPricePaise(existing.currentBidPaise);
     if (amountPaise < min) {
       return {
         ok: false,
@@ -94,10 +107,10 @@ export function validateBidAmount(params: {
   }
 
   if (amountPaise < MIN_FRESH_BID_PAISE) {
-    return { ok: false, error: "Minimum bid for a new listing is ₹150." };
+    return { ok: false, error: "Minimum bid for a new listing is ₹30." };
   }
 
-  if (boardSize >= 50 && amountPaise <= fiftiethBidPaise) {
+  if (params.boardSize >= 50 && amountPaise <= fiftiethBidPaise) {
     return {
       ok: false,
       error: `Top 50 requires more than ₹${Math.floor(fiftiethBidPaise / 100).toLocaleString("en-IN")}.`,
